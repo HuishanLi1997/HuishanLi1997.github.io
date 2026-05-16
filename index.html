@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huishan Li | Atlas Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --bg-secondary: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.3);
+            --card-bg: #161b22;
+            --success: #3fb950;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 背景网格动画 */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(88,166,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88,166,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(13,17,23,0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+        
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .hero-badge::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--success);
+        }
+        
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+        
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #a371f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(14px, 3vw, 18px);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            min-height: 28px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .hero-desc {
+            max-width: 560px;
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        
+        .hero-cta {
+            margin-top: 48px;
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        
+        /* Section */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 48px;
+        }
+        
+        /* Tech Stack */
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 80px;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .tech-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .tech-item img {
+            width: 20px; height: 20px;
+        }
+        
+        /* Filter */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #a371f7);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .project-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .project-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            background: rgba(88,166,255,0.1);
+            color: var(--accent);
+            border-radius: 100px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        
+        .project-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .project-tech span {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--bg);
+            padding: 3px 10px;
+            border-radius: 4px;
+        }
+        
+        .project-link {
+            color: var(--accent);
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .project-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Mobile */
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .hero-stats { gap: 24px; }
+            .stat-value { font-size: 24px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; width: 100%; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <nav>
+        <a href="#" class="nav-logo">ATLAS</a>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="https://github.com/HuishanLi1997" target="_blank">GitHub</a>
+            <a href="https://atlas-ai.top" target="_blank">Website</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-badge">🚀 24 Projects Online</div>
+        <h1>
+            <span class="gradient">Huishan Li</span>
+        </h1>
+        <div class="hero-subtitle" id="typewriter"></div>
+        <p class="hero-desc">
+            在数字与现实的交界处，构建有趣实用的 Web 工具。<br>
+            Atlas 是个人数字工具集合站，汇聚 AI 实验、数据可视化与创意应用。
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">24+</div>
+                <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Tech Stacks</div>
+            </div>
+        </div>
+        <div class="hero-cta">
+            <a href="https://atlas-ai.top" class="btn btn-primary" target="_blank">🌐 访问 Atlas</a>
+            <a href="https://github.com/HuishanLi1997" class="btn btn-secondary" target="_blank">⭐ GitHub</a>
+        </div>
+    </section>
+    
+    <section id="tech" class="fade-in">
+        <h2 class="section-title">Tech Stack</h2>
+        <p class="section-subtitle">构建 Atlas 的技术矩阵</p>
+        <div class="tech-grid">
+            <div class="tech-item"><span>🐍</span> Python</div>
+            <div class="tech-item"><span>⚡</span> JavaScript</div>
+            <div class="tech-item"><span>⚛️</span> React</div>
+            <div class="tech-item"><span>🌶️</span> Flask</div>
+            <div class="tech-item"><span>🚀</span> FastAPI</div>
+            <div class="tech-item"><span>🎨</span> HTML5/CSS3</div>
+            <div class="tech-item"><span>📊</span> Chart.js</div>
+            <div class="tech-item"><span>🧊</span> Three.js</div>
+            <div class="tech-item"><span>🐳</span> Nginx</div>
+            <div class="tech-item"><span>🐧</span> Linux</div>
+            <div class="tech-item"><span>🔧</span> Git</div>
+            <div class="tech-item"><span>☁️</span> GitHub Pages</div>
+        </div>
+    </section>
+    
+    <section id="projects">
+        <h2 class="section-title fade-in">Project Matrix</h2>
+        <p class="section-subtitle fade-in">Atlas 工具矩阵全览</p>
+        
+        <div class="filter-bar fade-in">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="entertain">🎮 娱乐生活</button>
+            <button class="filter-btn" data-filter="tools">🛠️ 工具效率</button>
+            <button class="filter-btn" data-filter="ai">🤖 AI 智能</button>
+            <button class="filter-btn" data-filter="data">📊 数据观测</button>
+            <button class="filter-btn" data-filter="community">💬 社区</button>
+        </div>
+        
+        <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+    
+    <footer>
+        <p>Built with 💙 by <a href="https://github.com/HuishanLi1997">Huishan Li</a></p>
+        <p style="margin-top:8px;font-size:13px;">Atlas — Infinite Progress | 2016-2026</p>
+    </footer>
+    
+    <script>
+        const PROJECTS = [
+            { title: 'SoulType', desc: '你的人格书签，在类型与标签中发现真实的自己。', tag: '测试', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/test/' },
+            { title: '2018 时间胶囊', desc: '封存一段旧时光，打开属于2018年的记忆碎片与旋律。', tag: '记忆', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/timecapsule2018/' },
+            { title: '旅游攻略', desc: '过滤软文推广，聚合真实旅行体验与避坑指南。', tag: '指南', category: 'entertain', tech: ['FastAPI', 'React'], href: 'https://atlas-ai.top/guide/' },
+            { title: '星球重力', desc: '在不同星球的重力下跳跃，体验宇宙的参差与乐趣。', tag: '游戏', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/planet-gravity/' },
+            { title: '此刻地球', desc: '来自同步轨道的实时地球影像，每次刷新都是此刻的地球。', tag: '观测', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/earth-now/' },
+            { title: '命运轮盘', desc: '选择困难症救星，转转盘决定今天吃什么、去哪玩。', tag: '工具', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/wheel-decide/' },
+            { title: '百年倒计时', desc: '可视化你的人生进度，在历史长河中看见自己的位置。', tag: '人生', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/life-timeline/' },
+            { title: '游戏街机厅', desc: '复古像素风小游戏合集，贪吃蛇、打砖块、飞机大战。', tag: '游戏', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/arcade/' },
+            { title: 'AI 解梦器', desc: '梦境分析与可视化，探索潜意识的奇幻世界。', tag: 'AI', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/dream-map/' },
+            { title: '深夜电台', desc: 'AI 睡前故事电台，用温柔的声音伴你入眠。', tag: '音频', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/night-radio/' },
+            { title: '网球日报', desc: '网球赛事追踪与数据看板。', tag: '体育', category: 'entertain', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/tennis-daily/' },
+            { title: '文件穿梭舱', desc: '安全、快速、无界的跨时空文件传输与分享通道。', tag: '传输', category: 'tools', tech: ['Flask', 'Python'], href: 'https://atlas-ai.top/share/' },
+            { title: '热搜聚合', desc: '实时追踪抖音与微博的热搜榜单，每10分钟自动更新。', tag: '数据', category: 'tools', tech: ['Flask', 'Python'], href: 'https://atlas-ai.top/hotrank/' },
+            { title: 'Git 记录', desc: '版本提交时间线，追踪每一次代码的进化轨迹。', tag: '开发', category: 'tools', tech: ['Python', 'JS'], href: 'https://atlas-ai.top/gitlog/' },
+            { title: 'OpenRouter Free', desc: 'OpenRouter 官方免费大模型实时监控，按能力分类检索。', tag: 'AI', category: 'ai', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/openrouter/' },
+            { title: '知识图谱', desc: '3D 思维宇宙可视化，构建属于你的知识体系。', tag: '可视化', category: 'ai', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/mind-universe/' },
+            { title: '卫星追踪', desc: '俯瞰地球脉搏，实时追踪每一颗划过天际的人造卫星。', tag: '观测', category: 'data', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/satellites/' },
+            { title: '数据面板', desc: '访问统计与服务器状态监控，数据驱动的站点运维。', tag: '监控', category: 'data', tech: ['Python', 'Chart.js'], href: 'https://atlas-ai.top/stats/' },
+            { title: '任务报告', desc: 'Hermes Agent 定时任务报告中心，日报与状态一览。', tag: '报告', category: 'data', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/hermes-reports/' },
+            { title: '蜂窝裤收纳', desc: '六边形蜂巢结构的裤子收纳可视化工具。', tag: '生活', category: 'data', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/honeycomb-pants/' },
+            { title: 'Atlas Forum', desc: '匿名吃瓜区，一个无拘无束的轻量化交流角落。', tag: '社区', category: 'community', tech: ['Flask', 'Python'], href: 'https://atlas-ai.top/forum/' },
+            { title: 'Hermes 微信', desc: 'Hermes 微信机器人状态与交互面板。', tag: '机器人', category: 'community', tech: ['HTML', 'CSS', 'JS'], href: 'https://atlas-ai.top/hermes-weixin/' },
+        ];
+        
+        // 打字机效果
+        const phrases = ['Full-Stack Developer', 'Digital Tool Builder', 'Atlas Creator', 'Open Source Enthusiast'];
+        let phraseIndex = 0, charIndex = 0, isDeleting = false;
+        const typewriter = document.getElementById('typewriter');
+        
+        function type() {
+            const current = phrases[phraseIndex];
+            if (isDeleting) {
+                typewriter.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriter.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let speed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === current.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 500;
+            }
+            
+            setTimeout(type, speed);
+        }
+        type();
+        
+        // 渲染项目
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projectsGrid');
+            const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+            
+            grid.innerHTML = filtered.map((p, i) => `
+                <div class="project-card fade-in" style="transition-delay: ${i * 0.05}s" onclick="window.open('${p.href}', '_blank')">
+                    <div class="project-header">
+                        <div class="project-title">${p.title}</div>
+                        <div class="project-tag">${p.tag}</div>
+                    </div>
+                    <div class="project-desc">${p.desc}</div>
+                    <div class="project-meta">
+                        <div class="project-tech">
+                            ${p.tech.map(t => `<span>${t}</span>`).join('')}
+                        </div>
+                        <div class="project-link">访问 →</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // 触发淡入动画
+            setTimeout(() => {
+                document.querySelectorAll('#projectsGrid .fade-in').forEach(el => el.classList.add('visible'));
+            }, 50);
+        }
+        
+        renderProjects();
+        
+        // 筛选按钮
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+        
+        // 滚动淡入
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
